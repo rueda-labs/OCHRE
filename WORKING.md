@@ -26,12 +26,13 @@ As a HEMS researcher, I want the discrete A/B matrices of the RC model of one si
 - Measure RMSE first, then set the threshold (no evidence for a value yet).
 
 ## Progress
-- Done: branch created, `.venv` set up (OCHRE editable install + `pyarrow<20`; git-ignored). Empty `hems/` folder.
-- Not started: test list not yet approved; no tests or code written.
+- Done: test 1 (`test_dwelling_loads_from_simparc_house_1`) green. `hems.load_house` loads `run/in.xml` + `run/in.schedules.csv` in OCHRE after normalizing siding, foundation wall insulation and heat pump HSPF/SEER on a temporary copy. `hems` is an installable package (`hems/pyproject.toml`, src layout).
+- Approved test list: 1 `test_dwelling_loads_from_simparc_house_1` (done); 2 `test_discrete_matrices_at_5_10_15_min_have_consistent_shapes`; 3 `test_discrete_rc_reproduces_ochre_indoor_temperature_within_rmse`.
+- Not done: tests 2 and 3. Normalizations are specific to house 1 (see `PROJECT_CONTEXT.md`).
 
 ## Open questions
-- RMSE threshold for criterion 3.
-- Confirm `run/in.xml` + `run/in.schedules.csv` load in OCHRE (unverified).
+- RMSE threshold for criterion 3 (measure first, then set).
+- Normalization rules will need generalizing for the other houses (story 3), including weather per house.
 
 ## Next step
-Run `/pair`: propose and approve the test list, then iterate on test 1 (dwelling loads).
+Run `/pair` and iterate on test 2 (A/B matrices at 5, 10 and 15 min).
