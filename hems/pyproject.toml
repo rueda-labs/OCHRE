@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hems"
+version = "0.1.0"
+description = "Home energy management research on top of OCHRE: RC models and MPC"
+requires-python = ">=3.9, <3.13"
+dependencies = [
+    "ochre-nrel",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+]
+
+[tool.hatch.build]
+ignore-vcs = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hems"]
+
+[tool.uv.sources]
+ochre-nrel = { path = "..", editable = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

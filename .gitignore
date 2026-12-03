@@ -7,6 +7,7 @@
 .venv
 __pycache__/
 src/
+!hems/src/
 build/
 dist/
 docs/_build

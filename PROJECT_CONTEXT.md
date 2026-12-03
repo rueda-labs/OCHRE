@@ -22,4 +22,6 @@ Residential energy management with MPC (CVXPY): cost, thermal comfort, DERs. Fle
 
 ## Environment
 - `uv venv --python 3.12 .venv`, then `uv pip install -e .` and `uv pip install "pyarrow>=15,<20"` (newer pyarrow needs NumPy 2 and breaks `import ochre`, which pins numpy ~=1.26).
+- HEMS package: `uv pip install -e "hems[dev]"` (re-run `uv pip install "pyarrow>=15,<20"` afterwards if pyarrow gets upgraded). Tests: `.venv/bin/python -m pytest hems`.
+- `hems/` has its own `pyproject.toml` (hatchling, src layout in `hems/src/hems/`); it needs `ignore-vcs = true` and `!hems/src/` in the root `.gitignore`, because the root `.gitignore` ignores `src/`.
 - CVXPY is not installed yet (new dependency; needs approval when the MPC story starts).
